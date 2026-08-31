@@ -1,0 +1,2 @@
+const router=require('express').Router(); const upload=require('../middleware/upload');
+router.post('/',(req,res)=>{upload.single('image')(req,res,err=>{if(err)return res.status(400).json({message:err.message});if(!req.file)return res.status(400).json({message:'Select an image'});res.status(201).json({message:'Image uploaded',url:'/uploads/'+req.file.filename,filename:req.file.filename});});}); module.exports=router;
